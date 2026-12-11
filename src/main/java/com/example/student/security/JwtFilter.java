@@ -43,7 +43,7 @@ public class JwtFilter extends OncePerRequestFilter {
                 if (request.getRequestURI().startsWith("/api/")) {
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                     response.setContentType("application/json");
-                    response.getWriter().write("{\"error\": \"" + ex.getClass().getSimpleName() + ": " + ex.getMessage() + "\"}");
+                    response.getWriter().write("{\"error\":\"Invalid or expired session\"}");
                     return;
                 } else {
                     throw ex;

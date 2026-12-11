@@ -5,11 +5,11 @@ spring:
   main:
     allow-circular-references: true
   application:
-    name: student
+    name: restaurant
   jpa:
     hibernate.ddl-auto: validate
   datasource:
-    url: jdbc:postgresql://localhost:5432/students_migration_demo
+    url: jdbc:postgresql://localhost:5432/restaurant_db
     username: postgres
     password: postgres
     hikari:

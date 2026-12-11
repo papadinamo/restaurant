@@ -14,9 +14,13 @@ import java.util.stream.Collectors;
 
 @Service
 public class JwtService {
-    private final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(
-            "modernprogrammingtechnologiesisinterestingandusefullstudentsloveitreadwritecodeenjoyaprogrammerslifeletusnotgetboredwithrestap".getBytes()
-    );
+    private final SecretKey secretKey;
+
+    public JwtService(@org.springframework.beans.factory.annotation.Value("${restaurant.jwt-secret:}") String secret) {
+        this.secretKey = secret.isBlank()
+                ? Jwts.SIG.HS256.key().build()
+                : Keys.hmacShaKeyFor(secret.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
     public String generateToken(String username, Set<Role> roles) {
         List<String> roleNames = roles.stream()
                 .map(Enum::name)
@@ -26,7 +30,7 @@ public class JwtService {
                 .claim("roles", roleNames)
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60)) // 1 час
-                .signWith(SECRET_KEY)
+                .signWith(secretKey)
                 .compact();
     }
     public String extractUsername(String token) {
@@ -41,7 +45,7 @@ public class JwtService {
     }
     private Claims parseClaims(String token) {
         return Jwts.parser()
-                .verifyWith(SECRET_KEY)
+                .verifyWith(secretKey)
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();

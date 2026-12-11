@@ -1,13 +1,13 @@
 // Общий код для всех страниц: хранение токена, запросы к API, шапка, модалки.
 
 const API = '/api/v1';
-const SESSION_KEY = 'fs_session';
+const SESSION_KEY = 'restaurant_session';
 
 // ---------- Сессия (токен из /auth/login) ----------
 
 function getSession() {
   try {
-    const s = JSON.parse(localStorage.getItem(SESSION_KEY));
+    const s = JSON.parse(sessionStorage.getItem(SESSION_KEY));
     if (!s || !s.token) return null;
     if (Date.now() > s.expiresAt) { clearSession(); return null; }  // токен живёт 1 час
     return s;
@@ -15,7 +15,7 @@ function getSession() {
 }
 
 function saveSession(auth, email) {
-  localStorage.setItem(SESSION_KEY, JSON.stringify({
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify({
     token: auth.token,
     roles: auth.roles || [],              // например ["ROLE_ADMIN"]
     email,
@@ -23,16 +23,16 @@ function saveSession(auth, email) {
   }));
 }
 
-function clearSession() { localStorage.removeItem(SESSION_KEY); }
+function clearSession() { sessionStorage.removeItem(SESSION_KEY); }
 
 function hasRole(role) {
   const s = getSession();
   return !!s && s.roles.includes('ROLE_' + role);
 }
 
-// Куда отправить пользователя после входа: у суперадмина нет доступа к студентам
+// Общая рабочая область после входа.
 function homePage() {
-  return hasRole('ADMIN') || hasRole('TEACHER') ? 'students.html' : 'users.html';
+  return 'catalog.html';
 }
 
 // Пускаем на страницу, только если есть нужная роль
@@ -78,6 +78,7 @@ async function api(path, { method = 'GET', body } = {}) {
 
   const backendMsg = data && (data.message || data.error);
   const byStatus = {
+    400: 'Проверьте заполнение полей',
     401: 'Нужно войти заново',
     403: 'Недостаточно прав для этого действия',
     404: 'Не найдено',
@@ -89,7 +90,7 @@ async function api(path, { method = 'GET', body } = {}) {
 
 // ---------- Интерфейс ----------
 
-const ROLE_NAMES = { SUPER_ADMIN: 'Суперадмин', ADMIN: 'Админ', TEACHER: 'Преподаватель' };
+const ROLE_NAMES = { SUPER_ADMIN: 'Администратор', VISITOR: 'Посетитель', MANAGER: 'Менеджер', WAITER: 'Официант', STOCKKEEPER: 'Сотрудник склада', ADMIN: 'Архивная роль', TEACHER: 'Архивная роль' };
 
 function roleName(r) { return ROLE_NAMES[r.replace('ROLE_', '')] || r; }
 
@@ -103,19 +104,20 @@ function esc(v) {
 function renderHeader(active) {
   const s = getSession();
   const links = [];
-  if (hasRole('ADMIN') || hasRole('TEACHER')) links.push(['students.html', 'Студенты', 'students']);
+  links.push(['catalog.html', 'Рабочая область', 'catalog']);
   if (hasRole('SUPER_ADMIN')) links.push(['users.html', 'Пользователи', 'users']);
 
+  links.push(['about.html', 'Об авторе', 'about']);
   document.getElementById('header').innerHTML = `
     <div class="header-inner">
-      <a class="brand" href="${homePage()}"><span class="brand-mark">FS</span>Fun Student</a>
+      <a class="brand" href="${homePage()}"><span class="brand-mark">ТХ</span>Тёплый хлеб</a>
       <nav class="nav">
         ${links.map(([href, label, key]) =>
           `<a href="${href}" class="${key === active ? 'active' : ''}">${label}</a>`).join('')}
       </nav>
       <div class="user">
         <span class="user-email">${esc(s.email)}</span>
-        <span class="badge">${s.roles.map(roleName).join(', ')}</span>
+        <span class="badge">${s.roles.map(r => esc(roleName(r))).join(', ')}</span>
         <button class="btn btn-ghost" id="logoutBtn">Выйти</button>
       </div>
     </div>`;

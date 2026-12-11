@@ -19,11 +19,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @DisplayName("JwtService: выпуск и проверка JWT-токенов")
 class JwtServiceTest {
 
-    // тот же секрет, что в JwtService: нужен, чтобы подписать «просроченный» токен
+    // Тестовый ключ для формирования просроченного токена
     private static final String SECRET =
             "modernprogrammingtechnologiesisinterestingandusefullstudentsloveitreadwritecodeenjoyaprogrammerslifeletusnotgetboredwithrestap";
 
-    private final JwtService jwtService = new JwtService();
+    private final JwtService jwtService = new JwtService(SECRET);
 
     private UserDetails userDetails(String username) {
         return User.withUsername(username).password("x").authorities("ROLE_ADMIN").build();

@@ -1,45 +1,20 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Вход · Fun Student</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<main class="login-wrap">
-    <div class="card login-card">
-        <div class="brand"><span class="brand-mark">FS</span>Fun Student</div>
-        <h1>Вход</h1>
-        <p class="page-sub">Учёт студентов</p>
-
-        <div class="alert alert-info" id="info" hidden></div>
-        <div class="alert" id="error" hidden></div>
-
-        <form id="loginForm" novalidate>
-            <div class="field">
-                <label for="email">Email</label>
-                <input class="input" id="email" type="email" autocomplete="username" required>
-            </div>
-            <div class="field">
-                <label for="password">Пароль</label>
-                <input class="input" id="password" type="password" autocomplete="current-password" required>
-            </div>
-            <button class="btn btn-block" type="submit" id="submitBtn">Войти</button>
-        </form>
-
-        <div class="demo">
-            <div class="demo-title">Тестовые аккаунты (нажми, чтобы подставить)</div>
-            <div class="demo-list">
-                <button type="button" data-email="admin@example.com" data-pass="admin">admin@example.com <span>Админ</span></button>
-                <button type="button" data-email="teacher@example.com" data-pass="teacher">teacher@example.com <span>Преподаватель</span></button>
-                <button type="button" data-email="superadmin@example.com" data-pass="superAdmin">superadmin@example.com <span>Суперадмин</span></button>
-            </div>
-        </div>
-    </div>
-</main>
-
-<script src="js/api.js"></script>
-<script src="js/login.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вход — Тёплый хлеб</title><link rel="stylesheet" href="css/style.css">
+</head><body>
+<main class="login-wrap"><div class="card login-card">
+<div class="brand"><span class="brand-mark">ТХ</span>Тёплый хлеб</div>
+<h1 id="loginTitle">Вход</h1>
+<p class="page-sub">Информационная система сети ресторанов</p>
+<p class="alert alert-info" id="info" role="status" hidden></p>
+<p class="alert" id="error" role="alert" hidden></p>
+<form id="loginForm">
+<label class="field">Электронная почта<input class="input" name="email" type="email" maxlength="255" autocomplete="username" required></label>
+<label class="field">Пароль<input class="input" name="password" type="password" autocomplete="current-password" required></label>
+<button class="btn btn-block" type="submit" id="submitBtn">Войти</button>
+</form>
+<p><button class="btn-link" type="button" id="toggleRegister">Создать аккаунт посетителя</button></p>
+</div></main>
+<script src="js/api.js"></script><script src="js/login.js"></script>
+</body></html>

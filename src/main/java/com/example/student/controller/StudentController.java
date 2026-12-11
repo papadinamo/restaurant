@@ -8,6 +8,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name="restaurant.legacy-student", havingValue="true")
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/student")
 @Slf4j

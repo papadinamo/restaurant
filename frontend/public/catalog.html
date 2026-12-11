@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тёплый хлеб — управление сетью</title><link rel="stylesheet" href="css/style.css">
+</head><body>
+<header id="header"></header>
+<main class="page" hidden id="workspace">
+<nav id="sections" class="section-nav" aria-label="Разделы"></nav>
+<div class="page-head"><h1 id="pageTitle" tabindex="-1"></h1><button id="add" class="btn" hidden></button></div>
+<form id="filters" class="card filters" hidden>
+<label>Блюдо<input class="input" name="search" type="search" placeholder="Например, суп"></label>
+<label>Категория<input class="input" name="category" type="search" placeholder="Любая категория"></label>
+<label>Цена до, ₽<input class="input" name="max" type="number" min="0" step="0.01"></label>
+<label>Сортировка<select class="input" name="sort">
+<option value="name">По названию</option><option value="price">Сначала дешевле</option>
+<option value="price-desc">Сначала дороже</option></select></label>
+<button class="btn">Применить</button>
+</form>
+<p class="alert" role="alert" id="notice" hidden></p>
+<div id="content"></div>
+</main>
+<dialog class="modal" id="editor">
+<form id="editForm">
+<div class="modal-head"><h2 id="editorTitle"></h2><button class="close-x" type="button" aria-label="Закрыть" data-close>×</button></div>
+<div class="modal-body" id="fields"></div>
+<div class="modal-actions"><button type="button" class="btn btn-ghost" data-close>Закрыть</button><button class="btn" id="save">Сохранить</button></div>
+</form></dialog>
+<script src="js/api.js"></script><script src="js/restaurant.js"></script>
+</body></html>

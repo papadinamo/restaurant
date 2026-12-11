@@ -1,8 +1,10 @@
+name: fun-restaurant
+
 services:
   db:
     image: postgres:18
     environment:
-      POSTGRES_DB: students_db
+      POSTGRES_DB: restaurant_db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
@@ -10,7 +12,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "students_db"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "restaurant_db"]
       interval: 5s
       timeout: 3s
       retries: 12
@@ -18,7 +20,8 @@ services:
   backend:
     build: .
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/students_db
+      RESTAURANT_DEMO: 'true'
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/restaurant_db
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:

@@ -150,7 +150,7 @@ class JwtFilterTest {
 
         assertThat(response.getStatus()).isEqualTo(401);
         assertThat(response.getContentType()).startsWith("application/json");
-        assertThat(response.getContentAsString()).contains("RuntimeException: boom");
+        assertThat(response.getContentAsString()).contains("Invalid or expired session");
         verify(filterChain, never()).doFilter(any(), any());
     }
 
