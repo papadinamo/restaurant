@@ -8,6 +8,7 @@ import com.example.student.model.User;
 public interface UserService {
     boolean existsByEmail(String email);
     boolean register(UserRequest userRequest);
+    void registerVisitor(String email, String password);
     User findByEmail(String email);
     UserResponseList findAll();
     UserResponse save(UserRequest userRequest);

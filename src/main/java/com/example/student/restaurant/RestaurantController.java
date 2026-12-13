@@ -2,13 +2,9 @@ package com.example.student.restaurant;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
 
-import com.example.student.model.Role;
-import com.example.student.model.User;
-import com.example.student.repository.UserRepository;
+import com.example.student.service.UserService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -19,7 +15,6 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -27,8 +22,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class RestaurantController {
     private final RestaurantService service;
-    private final UserRepository users;
-    private final PasswordEncoder passwords;
+    private final UserService users;
 
     public record Status(String status) {}
     public record Registration(@Email @NotBlank @Size(max=255) String email,
@@ -41,11 +35,7 @@ public class RestaurantController {
             throw new org.springframework.web.server.ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "Пароль должен занимать не больше 72 байт");
         }
-        User user = new User();
-        user.setEmail(value.email().strip().toLowerCase(Locale.ROOT));
-        user.setPassword(passwords.encode(value.password()));
-        user.setRoles(Set.of(Role.VISITOR));
-        users.saveAndFlush(user);
+        users.registerVisitor(value.email(), value.password());
     }
 
     @GetMapping("/restaurants")

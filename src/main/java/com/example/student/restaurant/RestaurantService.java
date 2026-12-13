@@ -17,6 +17,8 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 @RequiredArgsConstructor
 public class RestaurantService {
+    private static final BigDecimal MAX_MENU_PRICE = new BigDecimal("99999999.99");
+
     private final JdbcClient db;
 
     public record Restaurant(String name, String address) {}
@@ -44,7 +46,8 @@ public class RestaurantService {
                   AND POSITION(LOWER(:category) IN LOWER(d.category)) > 0 AND d.price <= :max
                 ORDER BY """ + " " + ordering)
                 .param("search", search).param("category", category)
-                .param("max", max == null ? new BigDecimal("99999999.99") : max).query().listOfRows();
+                .param("max", max == null ? MAX_MENU_PRICE : max)
+                .query().listOfRows();
     }
 
     public List<Map<String, Object>> tables() {

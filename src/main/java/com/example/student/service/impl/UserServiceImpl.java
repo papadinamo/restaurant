@@ -6,6 +6,7 @@ import com.example.student.dto.user.UserResponseList;
 import com.example.student.exception.EmailAlreadyExistsException;
 import com.example.student.exception.EntityNotFoundException;
 import com.example.student.mapper.UserMapper;
+import com.example.student.model.Role;
 import com.example.student.model.User;
 import com.example.student.repository.UserRepository;
 import com.example.student.service.UserService;
@@ -15,6 +16,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.text.MessageFormat;
+import java.util.Locale;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -42,6 +45,16 @@ public class UserServiceImpl implements UserService {
         }
         userRepository.save(user);
         return true;
+    }
+
+    @Override
+    public void registerVisitor(String email, String password) {
+        User visitor = User.builder()
+                .email(email.strip().toLowerCase(Locale.ROOT))
+                .password(passwordEncoder.encode(password))
+                .roles(Set.of(Role.VISITOR))
+                .build();
+        userRepository.saveAndFlush(visitor);
     }
 
     @Override
